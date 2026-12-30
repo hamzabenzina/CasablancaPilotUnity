@@ -1,0 +1,212 @@
+name: Casablanca Pilot Unity CI
+
+on:
+
+  push:
+  
+    branches: [main]
+    
+    paths:
+    
+      - 'Assets/**'
+      
+      - 'Packages/**'
+      
+      - 'ProjectSettings/**'
+      
+      - '.github/workflows/pilot-unity-tests.yml'
+      
+  workflow_dispatch:
+  
+permissions:
+
+  contents: read
+  
+jobs:
+
+  pilot-test:
+  
+    name: Build and run Casablanca Pilot Play Mode checks
+    
+    runs-on: ubuntu-latest
+    
+    timeout-minutes: 30
+    
+    steps:
+    
+      - uses: actions/checkout@v4
+        
+        with:
+        
+          lfs: true
+          
+      - name: Run Unity scene build and Play Mode test
+        
+        uses: game-ci/unity-test-runner@v4
+        
+        env:
+        
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          
+        with:
+        
+          projectPath: .
+          
+          unityVersion: auto
+          
+          testMode: editmode
+          
+          artifactsPath: artifacts/unity-test
+          
+      - if: always()
+        
+        uses: actions/setup-python@v5
+        
+        with:
+        
+          python-version: '3.x'
+          
+      - name: Create JSON fallback and PASS-FAIL image
+        
+        if: always()
+        
+        run: |
+          
+          python -m pip install --quiet pillow
+          
+          python - <<'PY'
+          
+          import json
+          
+          from pathlib import Path
+          
+          from PIL import Image, ImageDraw
+          
+          out = Path('PilotCiArtifacts'); out.mkdir(exist_ok=True)
+          
+          result = out / 'pilot_test_result.json'
+          
+          try:
+          
+              data = json.loads(result.read_text(encoding='utf-8'))
+          
+          except Exception as exc:
+          
+              data = {'status':'FAIL','pass':False,'check_count':0,'check_failed':0,'summary':f'Unity test result unavailable: {exc}','checks':[]}
+          
+              result.write_text(json.dumps(data, indent=2), encoding='utf-8')
+          
+          passed = data.get('status') == 'PASS' and data.get('pass') is True
+          
+          status = 'PASS' if passed else 'FAIL'
+          
+          image = Image.new('RGB', (1200, 500), '#101827')
+          
+          draw = ImageDraw.Draw(image)
+          
+          color = '#2ecc71' if passed else '#ff5d5d'
+          
+          draw.text((48, 42), 'CASABLANCA PILOT', fill='white')
+          
+          draw.text((48, 120), f'RESULT {status}', fill=color)
+          
+          draw.text((48, 210), f"Checks: {data.get('check_count', 0)}   Failed: {data.get('check_failed', 0)}", fill='white')
+          
+          draw.text((48, 280), str(data.get('summary', 'No test summary.'))[:240], fill='#d6deeb')
+          
+          image.save(out / 'pilot_test_screenshot.png')
+          
+          PY
+          
+      - name: Upload result JSON, screenshot, and Unity logs
+        
+        if: always()
+        
+        uses: actions/upload-artifact@v4
+        
+        with:
+        
+          name: Casablanca-Pilot-Test-Results
+          
+          path: |
+            
+            PilotCiArtifacts
+            
+            artifacts/unity-test
+            
+          if-no-files-found: warn
+          
+          retention-days: 14
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
