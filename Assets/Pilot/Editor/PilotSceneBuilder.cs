@@ -23,13 +23,20 @@ namespace CasablancaPilot.EditorTools
         {
             try
             {
-                Build();
+                Build(true);
             }
             catch (Exception ex)
             {
                 Debug.LogError("[PILOT] scene build failed: " + ex);
-                EditorUtility.DisplayDialog("Casablanca Pilot", "Scene build failed:\n" + ex.Message + "\n\nSee the Console for the full stack trace.", "OK");
+                if (!Application.isBatchMode)
+                    EditorUtility.DisplayDialog("Casablanca Pilot", "Scene build failed:\n" + ex.Message + "\n\nSee the Console for the full stack trace.", "OK");
             }
+        }
+
+        // Non-interactive entry point used by CI tests; exceptions propagate to the test runner.
+        public static void CreateTestSceneForCi()
+        {
+            Build(false);
         }
 
         private static string ReadDataText(string fileName)
@@ -49,7 +56,7 @@ namespace CasablancaPilot.EditorTools
             throw new Exception("pilot_unity_meshes.json has no entry for key '" + key + "'");
         }
 
-        private static void Build()
+        private static void Build(bool interactive)
         {
             // ---- 1. load and validate the pilot data ------------------------------------------------------
             PilotTestConfigDto cfg = PilotEditorUtil.LoadData<PilotTestConfigDto>("pilot_test_config.json");
@@ -70,7 +77,7 @@ namespace CasablancaPilot.EditorTools
 
             float mpu = cfg.metres_per_unit;   // metres per world unit (1.0 in this pilot); world units = metres / mpu
 
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (interactive && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             PilotEditorUtil.EnsureDir(PilotEditorUtil.GeneratedDir);
             PilotEditorUtil.EnsureDir(PilotEditorUtil.ScenesDir);
@@ -283,11 +290,14 @@ namespace CasablancaPilot.EditorTools
             log.AppendLine("  scene saved: " + scenePath);
             Debug.Log(log.ToString());
             Debug.Log("[PILOT] scene created: " + scenePath + " - open it and press Play. Result: persistentDataPath/PilotTest/pilot_test_result.json, log prefix [PILOT-TEST].");
-            EditorUtility.DisplayDialog("Casablanca Pilot",
-                "PilotTest.unity created at Assets/Pilot/Scenes/PilotTest.unity.\n\n" +
-                "Press Play in the open scene (PilotTestRunner starts automatically).\n" +
-                "The test takes about 25 s of real time at timeScale 8, logs lines prefixed [PILOT-TEST] and " +
-                "writes persistentDataPath/PilotTest/pilot_test_result.json.", "OK");
+            if (interactive && !Application.isBatchMode)
+            {
+                EditorUtility.DisplayDialog("Casablanca Pilot",
+                    "PilotTest.unity created at Assets/Pilot/Scenes/PilotTest.unity.\n\n" +
+                    "Press Play in the open scene (PilotTestRunner starts automatically).\n" +
+                    "The test takes about 25 s of real time at timeScale 8, logs lines prefixed [PILOT-TEST] and " +
+                    "writes persistentDataPath/PilotTest/pilot_test_result.json.", "OK");
+            }
         }
 
         // Instantiate an imported OBJ model, apply layer/material/collider rules from the metadata and make sure the
