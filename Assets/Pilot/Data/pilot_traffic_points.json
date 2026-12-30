@@ -1,0 +1,2431 @@
+{
+ "metadata": {
+  "title": "Casablanca 1:1 pilot - TrafficPoint chain for one flat at-grade OSM road",
+  "source": "GeoPackage planet_-7.75_33.553_10ab3c25-geopackage/planet_-7.75_33.553_10ab3c25.gpkg lines row 452 (osm_id 36854710, Boulevard de Londres) - read-only",
+  "generated_utc": "2026-12-30T16:21:17Z",
+  "generation_method": "Python: OSM way (GeoPackage, read-only) -> world metres -> chain edges -> densify (target 13.0 m, hard cap 15.0 m) -> nextPoints/gpsPoints (nextPoints priority)",
+  "status": "PILOT TEST DATA - one selected OSM road only; NOT the city network; originals untouched",
+  "field_schema_source": "TrafficPoint : CityLifePoint (TypeDefIndex 2607): nextPoints List<TrafficPoint>, IsCrosswalk bool, IsCurrentCrosswalkPhase bool, isGpsOnly bool, gpsPoints List<TrafficPoint>",
+  "graph_used_by_pathfinder": "outgoing adjacency = nextPoints + gpsPoints; 3D Euclidean edge cost & heuristic; A* (Unity pilot uses SortedSet open set with iteration counter)",
+  "indexing": "index = 0..N-1; node_id = TP_P%%06d (P = pilot)",
+  "projection": {
+   "lon_min": -7.66,
+   "lon_max": -7.600214714369841,
+   "lat_min": 33.57,
+   "lat_max": 33.59885095271721,
+   "world_x_min": -3200.0,
+   "world_x_max": 2350.0,
+   "world_z_min": 0.0,
+   "world_z_max": 3200.0,
+   "x_formula": "x = -3200.0 + (lon - (-7.6600000000)) * 92832.206813",
+   "z_formula": "z = 0.0 + (lat - (33.5700000000)) * 110914.881438",
+   "metres_per_world_unit": 1.0,
+   "note": "1:1 pilot: 1 world unit = 1 metre; XZ horizontal, Y vertical (0 = road datum)."
+  },
+  "policy": {
+   "road": {
+    "osm_id": "36854710",
+    "name": "Boulevard de Londres",
+    "name_ar": "شارع لندن",
+    "highway": "tertiary",
+    "oneway_mode": "both",
+    "lanes": 2,
+    "lanes_source": "tag",
+    "width_tag_m": null,
+    "lane_width_m": 3.558,
+    "carriageway_width_m": 7.116,
+    "sidewalk_width_m": 2.97,
+    "edge_kind": "next",
+    "length_m": 422.677
+   },
+   "edge_kind_rule": "restricted access/service -> gpsPoints; otherwise nextPoints; one ordered pair is never in both lists (nextPoints priority)",
+   "edge_spacing_target_m": 13.0,
+   "edge_hard_cap_m": 15.0,
+   "lane_width_min_m": 3.0,
+   "densify_preserves_kind": true,
+   "unresolved_refs": 0
+  }
+ },
+ "statistics": {
+  "generated_utc": "2026-12-30T16:21:17Z",
+  "source": "casablanca_pilot_1to1: single OSM road -> densified chain graph",
+  "note": "field names verified against casablanca_build TrafficPoint schema; no unknown runtime fields assumed",
+  "node_count": 34,
+  "total_edge_references_nextPoints": 66,
+  "total_edge_references_gpsPoints_raw": 0,
+  "resolved_edge_references_gpsPoints": 0,
+  "unresolved_gps_references": 0,
+  "unique_directed_edges_nextPoints": 66,
+  "unique_directed_edges_gpsPoints": 0,
+  "overlap_edges_next_and_gps": 0,
+  "self_loops": 0,
+  "self_loops_rejected_from_input": 0,
+  "gps_dropped_next_priority": 0,
+  "parallel_next_collapsed": 0,
+  "parallel_gps_collapsed": 0,
+  "nodes_gps_only": 0,
+  "nodes_next_outdegree_distribution": {
+   "1": 2,
+   "2": 32
+  },
+  "nodes_gps_outdegree_distribution": {
+   "0": 34
+  },
+  "dead_end_nodes_outdegree_zero_both": 0,
+  "weak_components": 1,
+  "strong_components": 1,
+  "largest_strong_component_nodes": 34,
+  "edge_length_stats_nextPoints_world_units": {
+   "count": 66,
+   "min": 12.8084,
+   "max": 12.8084,
+   "mean": 12.8084
+  },
+  "edge_length_stats_gpsPoints_world_units": {
+   "count": 0
+  },
+  "max_chord_3d_world_units": 12.8084,
+  "max_edge_length_limit_m": 15.0,
+  "densify_target_spacing_m": 13.0,
+  "metres_per_unit": 1.0,
+  "edge_lengths_world_units_are_metres": true
+ },
+ "nodes": [
+  {
+   "index": 0,
+   "node_id": "TP_P000000",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1164.9147,
+    "y": 0.0,
+    "z": 1163.974
+   },
+   "local_position": {
+    "x": 1164.9147,
+    "y": 0.0,
+    "z": 1163.974
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 1,
+     "target_node_id": "TP_P000001",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6129806,
+   "latitude": 33.5804943
+  },
+  {
+   "index": 1,
+   "node_id": "TP_P000001",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1173.2547,
+    "y": 0.0,
+    "z": 1173.695
+   },
+   "local_position": {
+    "x": 1173.2547,
+    "y": 0.0,
+    "z": 1173.695
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 2,
+     "target_node_id": "TP_P000002",
+     "target_path_id": null
+    },
+    {
+     "target_index": 0,
+     "target_node_id": "TP_P000000",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6128908,
+   "latitude": 33.5805819
+  },
+  {
+   "index": 2,
+   "node_id": "TP_P000002",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1181.1097,
+    "y": 0.0,
+    "z": 1183.7994
+   },
+   "local_position": {
+    "x": 1181.1097,
+    "y": 0.0,
+    "z": 1183.7994
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 3,
+     "target_node_id": "TP_P000003",
+     "target_path_id": null
+    },
+    {
+     "target_index": 1,
+     "target_node_id": "TP_P000001",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6128061,
+   "latitude": 33.580673
+  },
+  {
+   "index": 3,
+   "node_id": "TP_P000003",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1188.3812,
+    "y": 0.0,
+    "z": 1194.3436
+   },
+   "local_position": {
+    "x": 1188.3812,
+    "y": 0.0,
+    "z": 1194.3436
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 4,
+     "target_node_id": "TP_P000004",
+     "target_path_id": null
+    },
+    {
+     "target_index": 2,
+     "target_node_id": "TP_P000002",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6127278,
+   "latitude": 33.5807681
+  },
+  {
+   "index": 4,
+   "node_id": "TP_P000004",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1195.6527,
+    "y": 0.0,
+    "z": 1204.8878
+   },
+   "local_position": {
+    "x": 1195.6527,
+    "y": 0.0,
+    "z": 1204.8878
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 5,
+     "target_node_id": "TP_P000005",
+     "target_path_id": null
+    },
+    {
+     "target_index": 3,
+     "target_node_id": "TP_P000003",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6126495,
+   "latitude": 33.5808632
+  },
+  {
+   "index": 5,
+   "node_id": "TP_P000005",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1203.0229,
+    "y": 0.0,
+    "z": 1215.3609
+   },
+   "local_position": {
+    "x": 1203.0229,
+    "y": 0.0,
+    "z": 1215.3609
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 6,
+     "target_node_id": "TP_P000006",
+     "target_path_id": null
+    },
+    {
+     "target_index": 4,
+     "target_node_id": "TP_P000004",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6125701,
+   "latitude": 33.5809576
+  },
+  {
+   "index": 6,
+   "node_id": "TP_P000006",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1210.7182,
+    "y": 0.0,
+    "z": 1225.5999
+   },
+   "local_position": {
+    "x": 1210.7182,
+    "y": 0.0,
+    "z": 1225.5999
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 7,
+     "target_node_id": "TP_P000007",
+     "target_path_id": null
+    },
+    {
+     "target_index": 5,
+     "target_node_id": "TP_P000005",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6124872,
+   "latitude": 33.5810499
+  },
+  {
+   "index": 7,
+   "node_id": "TP_P000007",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1218.4135,
+    "y": 0.0,
+    "z": 1235.8389
+   },
+   "local_position": {
+    "x": 1218.4135,
+    "y": 0.0,
+    "z": 1235.8389
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 8,
+     "target_node_id": "TP_P000008",
+     "target_path_id": null
+    },
+    {
+     "target_index": 6,
+     "target_node_id": "TP_P000006",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6124043,
+   "latitude": 33.5811422
+  },
+  {
+   "index": 8,
+   "node_id": "TP_P000008",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1226.1088,
+    "y": 0.0,
+    "z": 1246.0779
+   },
+   "local_position": {
+    "x": 1226.1088,
+    "y": 0.0,
+    "z": 1246.0779
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 9,
+     "target_node_id": "TP_P000009",
+     "target_path_id": null
+    },
+    {
+     "target_index": 7,
+     "target_node_id": "TP_P000007",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6123214,
+   "latitude": 33.5812345
+  },
+  {
+   "index": 9,
+   "node_id": "TP_P000009",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1233.8041,
+    "y": 0.0,
+    "z": 1256.3169
+   },
+   "local_position": {
+    "x": 1233.8041,
+    "y": 0.0,
+    "z": 1256.3169
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 10,
+     "target_node_id": "TP_P000010",
+     "target_path_id": null
+    },
+    {
+     "target_index": 8,
+     "target_node_id": "TP_P000008",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6122385,
+   "latitude": 33.5813269
+  },
+  {
+   "index": 10,
+   "node_id": "TP_P000010",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1241.4994,
+    "y": 0.0,
+    "z": 1266.5559
+   },
+   "local_position": {
+    "x": 1241.4994,
+    "y": 0.0,
+    "z": 1266.5559
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 11,
+     "target_node_id": "TP_P000011",
+     "target_path_id": null
+    },
+    {
+     "target_index": 9,
+     "target_node_id": "TP_P000009",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6121556,
+   "latitude": 33.5814192
+  },
+  {
+   "index": 11,
+   "node_id": "TP_P000011",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1249.1947,
+    "y": 0.0,
+    "z": 1276.7949
+   },
+   "local_position": {
+    "x": 1249.1947,
+    "y": 0.0,
+    "z": 1276.7949
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 12,
+     "target_node_id": "TP_P000012",
+     "target_path_id": null
+    },
+    {
+     "target_index": 10,
+     "target_node_id": "TP_P000010",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6120727,
+   "latitude": 33.5815115
+  },
+  {
+   "index": 12,
+   "node_id": "TP_P000012",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1256.756,
+    "y": 0.0,
+    "z": 1287.1327
+   },
+   "local_position": {
+    "x": 1256.756,
+    "y": 0.0,
+    "z": 1287.1327
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 13,
+     "target_node_id": "TP_P000013",
+     "target_path_id": null
+    },
+    {
+     "target_index": 11,
+     "target_node_id": "TP_P000011",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6119913,
+   "latitude": 33.5816047
+  },
+  {
+   "index": 13,
+   "node_id": "TP_P000013",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1264.255,
+    "y": 0.0,
+    "z": 1297.5163
+   },
+   "local_position": {
+    "x": 1264.255,
+    "y": 0.0,
+    "z": 1297.5163
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 14,
+     "target_node_id": "TP_P000014",
+     "target_path_id": null
+    },
+    {
+     "target_index": 12,
+     "target_node_id": "TP_P000012",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6119105,
+   "latitude": 33.5816983
+  },
+  {
+   "index": 14,
+   "node_id": "TP_P000014",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1271.7539,
+    "y": 0.0,
+    "z": 1307.9
+   },
+   "local_position": {
+    "x": 1271.7539,
+    "y": 0.0,
+    "z": 1307.9
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 15,
+     "target_node_id": "TP_P000015",
+     "target_path_id": null
+    },
+    {
+     "target_index": 13,
+     "target_node_id": "TP_P000013",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6118297,
+   "latitude": 33.5817919
+  },
+  {
+   "index": 15,
+   "node_id": "TP_P000015",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1279.3515,
+    "y": 0.0,
+    "z": 1318.2114
+   },
+   "local_position": {
+    "x": 1279.3515,
+    "y": 0.0,
+    "z": 1318.2114
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 16,
+     "target_node_id": "TP_P000016",
+     "target_path_id": null
+    },
+    {
+     "target_index": 14,
+     "target_node_id": "TP_P000014",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6117479,
+   "latitude": 33.5818849
+  },
+  {
+   "index": 16,
+   "node_id": "TP_P000016",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1286.9931,
+    "y": 0.0,
+    "z": 1328.4906
+   },
+   "local_position": {
+    "x": 1286.9931,
+    "y": 0.0,
+    "z": 1328.4906
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 17,
+     "target_node_id": "TP_P000017",
+     "target_path_id": null
+    },
+    {
+     "target_index": 15,
+     "target_node_id": "TP_P000015",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6116656,
+   "latitude": 33.5819776
+  },
+  {
+   "index": 17,
+   "node_id": "TP_P000017",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1294.6347,
+    "y": 0.0,
+    "z": 1338.7697
+   },
+   "local_position": {
+    "x": 1294.6347,
+    "y": 0.0,
+    "z": 1338.7697
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 18,
+     "target_node_id": "TP_P000018",
+     "target_path_id": null
+    },
+    {
+     "target_index": 16,
+     "target_node_id": "TP_P000016",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6115832,
+   "latitude": 33.5820702
+  },
+  {
+   "index": 18,
+   "node_id": "TP_P000018",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1302.2762,
+    "y": 0.0,
+    "z": 1349.0489
+   },
+   "local_position": {
+    "x": 1302.2762,
+    "y": 0.0,
+    "z": 1349.0489
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 19,
+     "target_node_id": "TP_P000019",
+     "target_path_id": null
+    },
+    {
+     "target_index": 17,
+     "target_node_id": "TP_P000017",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6115009,
+   "latitude": 33.5821629
+  },
+  {
+   "index": 19,
+   "node_id": "TP_P000019",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1309.9274,
+    "y": 0.0,
+    "z": 1359.3209
+   },
+   "local_position": {
+    "x": 1309.9274,
+    "y": 0.0,
+    "z": 1359.3209
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 20,
+     "target_node_id": "TP_P000020",
+     "target_path_id": null
+    },
+    {
+     "target_index": 18,
+     "target_node_id": "TP_P000018",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6114185,
+   "latitude": 33.5822555
+  },
+  {
+   "index": 20,
+   "node_id": "TP_P000020",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1317.581,
+    "y": 0.0,
+    "z": 1369.5911
+   },
+   "local_position": {
+    "x": 1317.581,
+    "y": 0.0,
+    "z": 1369.5911
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 21,
+     "target_node_id": "TP_P000021",
+     "target_path_id": null
+    },
+    {
+     "target_index": 19,
+     "target_node_id": "TP_P000019",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6113361,
+   "latitude": 33.5823481
+  },
+  {
+   "index": 21,
+   "node_id": "TP_P000021",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1325.2347,
+    "y": 0.0,
+    "z": 1379.8613
+   },
+   "local_position": {
+    "x": 1325.2347,
+    "y": 0.0,
+    "z": 1379.8613
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 22,
+     "target_node_id": "TP_P000022",
+     "target_path_id": null
+    },
+    {
+     "target_index": 20,
+     "target_node_id": "TP_P000020",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6112536,
+   "latitude": 33.5824407
+  },
+  {
+   "index": 22,
+   "node_id": "TP_P000022",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1332.8647,
+    "y": 0.0,
+    "z": 1390.149
+   },
+   "local_position": {
+    "x": 1332.8647,
+    "y": 0.0,
+    "z": 1390.149
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 23,
+     "target_node_id": "TP_P000023",
+     "target_path_id": null
+    },
+    {
+     "target_index": 21,
+     "target_node_id": "TP_P000021",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6111714,
+   "latitude": 33.5825335
+  },
+  {
+   "index": 23,
+   "node_id": "TP_P000023",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1340.4349,
+    "y": 0.0,
+    "z": 1400.4808
+   },
+   "local_position": {
+    "x": 1340.4349,
+    "y": 0.0,
+    "z": 1400.4808
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 24,
+     "target_node_id": "TP_P000024",
+     "target_path_id": null
+    },
+    {
+     "target_index": 22,
+     "target_node_id": "TP_P000022",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6110899,
+   "latitude": 33.5826266
+  },
+  {
+   "index": 24,
+   "node_id": "TP_P000024",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1348.0052,
+    "y": 0.0,
+    "z": 1410.8125
+   },
+   "local_position": {
+    "x": 1348.0052,
+    "y": 0.0,
+    "z": 1410.8125
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 25,
+     "target_node_id": "TP_P000025",
+     "target_path_id": null
+    },
+    {
+     "target_index": 23,
+     "target_node_id": "TP_P000023",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6110083,
+   "latitude": 33.5827198
+  },
+  {
+   "index": 25,
+   "node_id": "TP_P000025",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1355.5755,
+    "y": 0.0,
+    "z": 1421.1443
+   },
+   "local_position": {
+    "x": 1355.5755,
+    "y": 0.0,
+    "z": 1421.1443
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 26,
+     "target_node_id": "TP_P000026",
+     "target_path_id": null
+    },
+    {
+     "target_index": 24,
+     "target_node_id": "TP_P000024",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6109268,
+   "latitude": 33.5828129
+  },
+  {
+   "index": 26,
+   "node_id": "TP_P000026",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1363.1458,
+    "y": 0.0,
+    "z": 1431.4761
+   },
+   "local_position": {
+    "x": 1363.1458,
+    "y": 0.0,
+    "z": 1431.4761
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 27,
+     "target_node_id": "TP_P000027",
+     "target_path_id": null
+    },
+    {
+     "target_index": 25,
+     "target_node_id": "TP_P000025",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6108452,
+   "latitude": 33.5829061
+  },
+  {
+   "index": 27,
+   "node_id": "TP_P000027",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1370.7161,
+    "y": 0.0,
+    "z": 1441.8079
+   },
+   "local_position": {
+    "x": 1370.7161,
+    "y": 0.0,
+    "z": 1441.8079
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 28,
+     "target_node_id": "TP_P000028",
+     "target_path_id": null
+    },
+    {
+     "target_index": 26,
+     "target_node_id": "TP_P000026",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6107637,
+   "latitude": 33.5829992
+  },
+  {
+   "index": 28,
+   "node_id": "TP_P000028",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1378.2439,
+    "y": 0.0,
+    "z": 1452.1702
+   },
+   "local_position": {
+    "x": 1378.2439,
+    "y": 0.0,
+    "z": 1452.1702
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 29,
+     "target_node_id": "TP_P000029",
+     "target_path_id": null
+    },
+    {
+     "target_index": 27,
+     "target_node_id": "TP_P000027",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6106826,
+   "latitude": 33.5830927
+  },
+  {
+   "index": 29,
+   "node_id": "TP_P000029",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1385.6389,
+    "y": 0.0,
+    "z": 1462.6282
+   },
+   "local_position": {
+    "x": 1385.6389,
+    "y": 0.0,
+    "z": 1462.6282
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 30,
+     "target_node_id": "TP_P000030",
+     "target_path_id": null
+    },
+    {
+     "target_index": 28,
+     "target_node_id": "TP_P000028",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6106029,
+   "latitude": 33.5831869
+  },
+  {
+   "index": 30,
+   "node_id": "TP_P000030",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1393.034,
+    "y": 0.0,
+    "z": 1473.0861
+   },
+   "local_position": {
+    "x": 1393.034,
+    "y": 0.0,
+    "z": 1473.0861
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 31,
+     "target_node_id": "TP_P000031",
+     "target_path_id": null
+    },
+    {
+     "target_index": 29,
+     "target_node_id": "TP_P000029",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6105233,
+   "latitude": 33.5832812
+  },
+  {
+   "index": 31,
+   "node_id": "TP_P000031",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1400.429,
+    "y": 0.0,
+    "z": 1483.544
+   },
+   "local_position": {
+    "x": 1400.429,
+    "y": 0.0,
+    "z": 1483.544
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 32,
+     "target_node_id": "TP_P000032",
+     "target_path_id": null
+    },
+    {
+     "target_index": 30,
+     "target_node_id": "TP_P000030",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6104436,
+   "latitude": 33.5833755
+  },
+  {
+   "index": 32,
+   "node_id": "TP_P000032",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1407.824,
+    "y": 0.0,
+    "z": 1494.002
+   },
+   "local_position": {
+    "x": 1407.824,
+    "y": 0.0,
+    "z": 1494.002
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 33,
+     "target_node_id": "TP_P000033",
+     "target_path_id": null
+    },
+    {
+     "target_index": 31,
+     "target_node_id": "TP_P000031",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.610364,
+   "latitude": 33.5834698
+  },
+  {
+   "index": 33,
+   "node_id": "TP_P000033",
+   "asset_path": "level2",
+   "bundle": "assets/bin/Data/data.unity3d (pilot test scene; original bundle untouched)",
+   "object_identifier": {
+    "monobehaviour_path_id": null,
+    "game_object_path_id": null,
+    "transform_path_id": null,
+    "script_pptr": [
+     1,
+     882
+    ],
+    "note": "path ids are assigned when the Unity test scene is generated; script_pptr is the TrafficPoint script reference recorded in the casablanca_build schema"
+   },
+   "name": "Traffic point",
+   "hierarchy": [
+    "Traffic point",
+    "NewCity",
+    "Traffic road",
+    "CityLifeSystem"
+   ],
+   "parent_group": "NewCity",
+   "world_position": {
+    "x": 1415.2181,
+    "y": 0.0,
+    "z": 1504.4605
+   },
+   "local_position": {
+    "x": 1415.2181,
+    "y": 0.0,
+    "z": 1504.4605
+   },
+   "world_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_rotation_quat_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "local_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "is_gps_only": false,
+   "IsCrosswalk": 0,
+   "IsCurrentCrosswalkPhase": 1,
+   "nextPoints": [
+    {
+     "target_index": 32,
+     "target_node_id": "TP_P000032",
+     "target_path_id": null
+    }
+   ],
+   "gpsPoints": [],
+   "longitude": -7.6102843,
+   "latitude": 33.5835641
+  }
+ ]
+}

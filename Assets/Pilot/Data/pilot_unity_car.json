@@ -1,0 +1,72 @@
+{
+ "prefab": "Assets/Prefabs/CityLife/TrafficCars/Corolla_traffic.prefab",
+ "width_m": 2.05692,
+ "height_m": 1.2372,
+ "length_m": 4.6428,
+ "mass_kg": 1200.0,
+ "wheel_radius_m": 0.315,
+ "bundle": "trafficcars_assets_all_2b211db79e7f7a33aded47be406e4f2a.bundle",
+ "bundle_sha256": "a6677a40ebc6cd3936276dd1fee1affac6b5466d1fe2ab26dee9ed4da29ae360",
+ "all_prefabs": [
+  {
+   "name": "21099_traffic",
+   "width_m": 1.9706,
+   "height_m": 1.20221,
+   "length_m": 4.35389
+  },
+  {
+   "name": "Corolla_traffic",
+   "width_m": 2.05692,
+   "height_m": 1.2372,
+   "length_m": 4.6428
+  },
+  {
+   "name": "Corolla_traffic_taxi",
+   "width_m": 2.05692,
+   "height_m": 1.2372,
+   "length_m": 4.6428
+  },
+  {
+   "name": "Golf8_taxi_traffic",
+   "width_m": 2.1268,
+   "height_m": 1.30075,
+   "length_m": 4.33016
+  },
+  {
+   "name": "Golf8_traffic",
+   "width_m": 2.1268,
+   "height_m": 1.30075,
+   "length_m": 4.33016
+  },
+  {
+   "name": "Mini_Cooper_traffic",
+   "width_m": 1.93688,
+   "height_m": 1.21887,
+   "length_m": 3.82932
+  },
+  {
+   "name": "granta_lift_traffic",
+   "width_m": 2.1472,
+   "height_m": 1.36538,
+   "length_m": 4.60863
+  },
+  {
+   "name": "granta_s_traffic",
+   "width_m": 2.14688,
+   "height_m": 1.37707,
+   "length_m": 4.65343
+  },
+  {
+   "name": "kalina_traffic",
+   "width_m": 2.10969,
+   "height_m": 1.35021,
+   "length_m": 4.17754
+  },
+  {
+   "name": "vesta_traffic",
+   "width_m": 1.81702,
+   "height_m": 1.27072,
+   "length_m": 4.20465
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "generated_utc": "2026-12-29T17:40:39Z",
+ "role": "single flat at-grade OSM road for the 1:1 pilot (casablanca_pilot_1to1)",
+ "source": {
+  "gpkg": "planet_-7.75_33.553_10ab3c25-geopackage/planet_-7.75_33.553_10ab3c25.gpkg",
+  "table": "lines",
+  "gpkg_row_id": 452,
+  "osm_id": "36854710",
+  "read_mode": "sqlite mode=ro (read-only)"
+ },
+ "osm": {
+  "name": "Boulevard de Londres شارع لندن",
+  "highway": "tertiary",
+  "tags": {
+   "lanes": "2",
+   "name:ar": "شارع لندن",
+   "name:fr": "Boulevard de Londres",
+   "surface": "asphalt"
+  }
+ },
+ "attrs": {
+  "osm_id": "36854710",
+  "name": "Boulevard de Londres",
+  "name_raw": "Boulevard de Londres شارع لندن",
+  "highway": "tertiary",
+  "oneway_mode": "both",
+  "is_bridge": false,
+  "is_tunnel": false,
+  "layer_tag": null,
+  "topo_layer": 0,
+  "elev_layer": 0,
+  "access": "",
+  "service": "",
+  "restricted": false,
+  "edge_kind": "next",
+  "is_cutting": false,
+  "is_embankment": false,
+  "sidewalk_width_m": 2.97,
+  "maxspeed": null,
+  "surface": "asphalt",
+  "group": "NewCity",
+  "tags": {
+   "lanes": "2",
+   "name:ar": "شارع لندن",
+   "name:fr": "Boulevard de Londres",
+   "surface": "asphalt"
+  },
+  "lanes_tag": 2,
+  "lanes": 2,
+  "lanes_source": "tag",
+  "width_tag_raw": null,
+  "width_tag_m": null,
+  "carriageway_width_m": 7.116,
+  "lane_width_m": 3.558,
+  "lane_width_source": "carriageway/lanes",
+  "width_tag_lane_m": null,
+  "min_carriageway_m": 6.919,
+  "carriageway_min_check": "pass",
+  "lanes_tag_raw": "2",
+  "lane_width_check": "pass",
+  "length_m": 422.677,
+  "chord_m": 422.591,
+  "straightness": 0.9998,
+  "vertex_count": 11,
+  "selection_score": 7.4898
+ },
+ "geometry": {
+  "lonlat": [
+   [
+    -7.6129806,
+    33.5804943
+   ],
+   [
+    -7.6128579,
+    33.580614
+   ],
+   [
+    -7.6128206,
+    33.5806555
+   ],
+   [
+    -7.6125894,
+    33.5809361
+   ],
+   [
+    -7.6120464,
+    33.5815408
+   ],
+   [
+    -7.6118048,
+    33.5818208
+   ],
+   [
+    -7.6114838,
+    33.5821822
+   ],
+   [
+    -7.6111946,
+    33.582507
+   ],
+   [
+    -7.6107019,
+    33.5830698
+   ],
+   [
+    -7.6103,
+    33.5835455
+   ],
+   [
+    -7.6102843,
+    33.5835641
+   ]
+  ],
+  "world_m_xz": [
+   [
+    1164.9146650285084,
+    1163.9740402737468
+   ],
+   [
+    1176.3051768045116,
+    1177.2505515817616
+   ],
+   [
+    1179.767818118621,
+    1181.8535191616356
+   ],
+   [
+    1201.2306243338116,
+    1212.976234893507
+   ],
+   [
+    1251.6385126333698,
+    1280.0464636986512
+   ],
+   [
+    1274.0667737994036,
+    1311.10263050167
+   ],
+   [
+    1303.8659121863739,
+    1351.1872686528504
+   ],
+   [
+    1330.7129863967357,
+    1387.2124221440372
+   ],
+   [
+    1376.451414693609,
+    1449.6353174170022
+   ],
+   [
+    1413.760678611795,
+    1502.3975265173142
+   ],
+   [
+    1415.2181442587262,
+    1504.4605433117372
+   ]
+  ],
+  "world_units_xz": [
+   [
+    1164.9146650285084,
+    1163.9740402737468
+   ],
+   [
+    1176.3051768045116,
+    1177.2505515817616
+   ],
+   [
+    1179.767818118621,
+    1181.8535191616356
+   ],
+   [
+    1201.2306243338116,
+    1212.976234893507
+   ],
+   [
+    1251.6385126333698,
+    1280.0464636986512
+   ],
+   [
+    1274.0667737994036,
+    1311.10263050167
+   ],
+   [
+    1303.8659121863739,
+    1351.1872686528504
+   ],
+   [
+    1330.7129863967357,
+    1387.2124221440372
+   ],
+   [
+    1376.451414693609,
+    1449.6353174170022
+   ],
+   [
+    1413.760678611795,
+    1502.3975265173142
+   ],
+   [
+    1415.2181442587262,
+    1504.4605433117372
+   ]
+  ],
+  "length_m": 422.677
+ },
+ "window": {
+  "lon_min": -7.66,
+  "lon_max": -7.600214714369841,
+  "lat_min": 33.57,
+  "lat_max": 33.59885095271721,
+  "world_x0_m": -3200.0,
+  "world_z0_m": 0.0,
+  "width_m": 5550.0,
+  "height_m": 3200.0,
+  "m_per_deg_lon": 92832.20681311362,
+  "m_per_deg_lat": 110914.88143792325,
+  "metres_per_unit": 1.0,
+  "x_formula": "x_m = -3200.0 + (lon - (-7.6600000000)) * 92832.206813",
+  "z_formula": "z_m = 0.0 + (lat - (33.5700000000)) * 110914.881438"
+ }
+}

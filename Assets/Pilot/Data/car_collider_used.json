@@ -1,0 +1,114 @@
+{
+ "note": "TEST CAR COLLIDER - dimensions extracted read-only from the game OBB (no APK/OBB modification). Values are the asset world AABB in authored units, used as metres in this 1:1 pilot.",
+ "source": {
+  "obb": "apk_analysis/extracted/obb/main.391.com.oppanagames.car.simulator.obb (read-only, read in memory)",
+  "bundle": "trafficcars_assets_all_2b211db79e7f7a33aded47be406e4f2a.bundle",
+  "bundle_sha256": "a6677a40ebc6cd3936276dd1fee1affac6b5466d1fe2ab26dee9ed4da29ae360",
+  "bundle_size": 222227,
+  "unity_bundle_objects": {
+   "Transform": 145,
+   "MeshFilter": 55,
+   "GameObject": 145,
+   "MonoBehaviour": 90,
+   "NavMeshObstacle": 10,
+   "MeshRenderer": 55,
+   "WheelCollider": 40,
+   "AudioClip": 8,
+   "BoxCollider": 10,
+   "Rigidbody": 10,
+   "MonoScript": 4,
+   "AssetBundle": 1
+  },
+  "note": "UnityPy 1.25.4 typetree read; OBB/APK untouched. world_aabb_size = |A| @ size_local over the full Transform chain (rotation+scale)."
+ },
+ "prefab": "Assets/Prefabs/CityLife/TrafficCars/Corolla_traffic.prefab",
+ "rigidbody_mass_kg": 1200.0,
+ "box_collider": {
+  "size_m_xyz_width_height_length": [
+   2.05692,
+   1.2372,
+   4.6428
+  ],
+  "center_m_xyz_width_height_length": [
+   0.0,
+   0.80567,
+   -0.00328
+  ]
+ },
+ "wheel_colliders": {
+  "count": 4,
+  "radius_m": 0.315,
+  "radius_min_m": 0.315,
+  "radius_max_m": 0.315
+ },
+ "all_prefabs_world_aabb_summary_m": {
+  "X": {
+   "min": 1.817,
+   "median": 2.0833,
+   "max": 2.1472
+  },
+  "Y": {
+   "min": 1.2022,
+   "median": 1.2857,
+   "max": 1.3771
+  },
+  "Z": {
+   "min": 3.8293,
+   "median": 4.342,
+   "max": 4.6534
+  }
+ },
+ "all_prefabs_world_aabb_m": {
+  "21099_traffic": [
+   1.9706,
+   1.20221,
+   4.35389
+  ],
+  "Corolla_traffic": [
+   2.05692,
+   1.2372,
+   4.6428
+  ],
+  "Corolla_traffic_taxi": [
+   2.05692,
+   1.2372,
+   4.6428
+  ],
+  "Golf8_taxi_traffic": [
+   2.1268,
+   1.30075,
+   4.33016
+  ],
+  "Golf8_traffic": [
+   2.1268,
+   1.30075,
+   4.33016
+  ],
+  "Mini_Cooper_traffic": [
+   1.93688,
+   1.21887,
+   3.82932
+  ],
+  "granta_lift_traffic": [
+   2.1472,
+   1.36538,
+   4.60863
+  ],
+  "granta_s_traffic": [
+   2.14688,
+   1.37707,
+   4.65343
+  ],
+  "kalina_traffic": [
+   2.10969,
+   1.35021,
+   4.17754
+  ],
+  "vesta_traffic": [
+   1.81702,
+   1.27072,
+   4.20465
+  ]
+ },
+ "how_derived": "apk_analysis/city_scripts/extract_car_colliders.py: UnityPy typetree read of bundle trafficcars_assets_all_2b211db79e7f7a33aded47be406e4f2a.bundle (Assets/Prefabs/CityLife/TrafficCars/*.prefab); world_aabb_size = |A| @ size_local over the full Transform chain (rotation + scale)."
+}

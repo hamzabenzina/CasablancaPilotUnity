@@ -1,0 +1,105 @@
+{
+ "metres_per_unit": 1.0,
+ "meshes": [
+  {
+   "key": "carriageway",
+   "file": "pilot_road_carriageway.obj",
+   "object_name": "PilotRoadCarriageway",
+   "layer_index": 13,
+   "mesh_collider": true,
+   "triangles": 20,
+   "vertices": 40,
+   "bounds_min_m": [
+    1162.2143,
+    0.0,
+    1161.6573
+   ],
+   "bounds_max_m": [
+    1418.1241,
+    0.0,
+    1506.5135
+   ],
+   "area_m2": 3007.769,
+   "color_rgb": [
+    0.13,
+    0.13,
+    0.14
+   ]
+  },
+  {
+   "key": "markings",
+   "file": "pilot_road_markings.obj",
+   "object_name": "PilotRoadMarkings",
+   "layer_index": 0,
+   "mesh_collider": false,
+   "triangles": 60,
+   "vertices": 120,
+   "bounds_min_m": [
+    1162.6048,
+    0.004,
+    1162.0424
+   ],
+   "bounds_max_m": [
+    1417.7348,
+    0.004,
+    1506.1362
+   ],
+   "area_m2": 189.98,
+   "color_rgb": [
+    0.92,
+    0.92,
+    0.88
+   ]
+  },
+  {
+   "key": "sidewalk",
+   "file": "pilot_road_sidewalk.obj",
+   "object_name": "PilotRoadSidewalk",
+   "layer_index": 8,
+   "mesh_collider": true,
+   "triangles": 88,
+   "vertices": 176,
+   "bounds_min_m": [
+    1161.5685,
+    -0.02,
+    1161.598
+   ],
+   "bounds_max_m": [
+    1419.1246,
+    0.247,
+    1506.2099
+   ],
+   "area_m2": 2582.12,
+   "color_rgb": [
+    0.6,
+    0.58,
+    0.55
+   ]
+  },
+  {
+   "key": "curb",
+   "file": "pilot_road_curb.obj",
+   "object_name": "PilotRoadCurb",
+   "layer_index": 8,
+   "mesh_collider": true,
+   "triangles": 80,
+   "vertices": 160,
+   "bounds_min_m": [
+    1163.7088,
+    0.0,
+    1163.4342
+   ],
+   "bounds_max_m": [
+    1416.8214,
+    0.247,
+    1504.5827
+   ],
+   "area_m2": 331.683,
+   "color_rgb": [
+    0.74,
+    0.72,
+    0.69
+   ]
+  }
+ ]
+}
