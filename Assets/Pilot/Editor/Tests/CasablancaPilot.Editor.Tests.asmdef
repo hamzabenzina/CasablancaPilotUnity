@@ -1,0 +1,62 @@
+{
+
+  "name": "CasablancaPilot.Editor.Tests",
+  
+  "rootNamespace": "CasablancaPilot.EditorTests",
+  
+  "references": [
+  
+    "CasablancaPilot.Runtime",
+    
+    "CasablancaPilot.Editor"
+    
+  ],
+  
+  "includePlatforms": [
+  
+    "Editor"
+    
+  ],
+  
+  "excludePlatforms": [],
+  
+  "allowUnsafeCode": false,
+  
+  "overrideReferences": false,
+  
+  "precompiledReferences": [],
+  
+  "autoReferenced": false,
+  
+  "defineConstraints": [],
+  
+  "versionDefines": [],
+  
+  "optionalUnityReferences": [
+  
+    "TestAssemblies"
+    
+  ],
+  
+  "noEngineReferences": false
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
