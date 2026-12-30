@@ -474,6 +474,27 @@ namespace CasablancaPilot
             return area;
         }
 
+
+        private static double MeshSurfaceArea(Mesh mesh)
+        {
+            if (mesh == null) return 0.0;
+            Vector3[] vertices = mesh.vertices;
+            int[] triangles = mesh.triangles;
+            double area = 0.0;
+
+            for (int i = 0; i + 2 < triangles.Length; i += 3)
+        {
+            Vector3 a = vertices[triangles[i]];
+            Vector3 b = vertices[triangles[i + 1]];
+            Vector3 c = vertices[triangles[i + 2]];
+            area += Vector3.Cross(b - a, c - a).magnitude * 0.5;
+        }
+
+            return area;
+        }
+
+        
+
         private bool CheckSceneMesh(string key, GameObject go)
         {
             PilotMeshMetaDto meta = FindMeshMeta(key);
@@ -500,7 +521,8 @@ namespace CasablancaPilot
             bool boundsOk = Math.Abs(dxMin) <= 0.01 && Math.Abs(dxMax) <= 0.01 && Math.Abs(dyMin) <= 0.01 &&
                             Math.Abs(dymax) <= 0.01 && Math.Abs(dzMin) <= 0.01 && Math.Abs(dzMax) <= 0.01;
             double maxAbsY;
-            double areaUnits = MeshAreaUp(mesh, out maxAbsY);
+            double areaUnits = MeshSurfaceArea(mesh);
+            
             double areaM2 = areaUnits * (double)_mpu * (double)_mpu;
             bool areaOk = meta.area_m2 > 0.0 && Math.Abs(areaM2 - meta.area_m2) / meta.area_m2 <= 0.005;
             bool trisOk = tris == meta.triangles;
