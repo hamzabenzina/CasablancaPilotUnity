@@ -1,0 +1,39 @@
+{
+  
+  "name": "CasablancaPilot.Runtime",
+  
+  "rootNamespace": "CasablancaPilot",
+  
+  "references": [],
+  
+  "includePlatforms": [],
+  
+  "excludePlatforms": [],
+  
+  "allowUnsafeCode": false,
+  
+  "overrideReferences": false,
+  
+  "precompiledReferences": [],
+  
+  "autoReferenced": true,
+  
+  "defineConstraints": [],
+  
+  "versionDefines": [],
+  
+  "noEngineReferences": false
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
